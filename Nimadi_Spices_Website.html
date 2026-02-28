@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimadi Spices</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#fff8f0;
+}
+
+header{
+  background:#8B0000;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+  padding:15px;
+}
+
+.card{
+  background:white;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  overflow:hidden;
+}
+
+.card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:10px;
+}
+
+.price{
+  font-weight:bold;
+  color:#8B0000;
+  margin:6px 0;
+}
+
+button{
+  width:100%;
+  padding:8px;
+  border:none;
+  background:#8B0000;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.cart-icon{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#8B0000;
+  color:white;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Nimadi Spices</h1>
+<p>Authentic taste of nimad</p>
+</header>
+
+<div class="products" id="productList"></div>
+
+<div class="cart-icon">
+🛒 <span id="cartCount">0</span>
+</div>
+
+<script>
+
+const products = [
+{
+name:"Red Chilli Powder (200g)",
+price:77,
+image:"https://i.ibb.co/Pv0yGq8c/nimadispices-1148782450.jpg"
+},
+{
+name:"Turmeric Powder (200g)",
+price:77,
+image:"https://i.ibb.co/BKqdXYpn/nimadispices-1148848680.jpg"
+},
+{
+name:"Coriander Powder (200g)",
+price:77,
+image:"https://i.ibb.co/WvCt7Cx4/nimadispices-1148876062.jpg"
+}
+];
+
+let cart = [];
+
+function renderProducts(){
+const container = document.getElementById("productList");
+container.innerHTML = "";
+
+products.forEach((p,index)=>{
+container.innerHTML += `
+<div class="card">
+<img src="${p.image}" loading="lazy" alt="${p.name}">
+<div class="card-content">
+<h3>${p.name}</h3>
+<div class="price">₹${p.price}</div>
+<button onclick="addToCart(${index})">Add to Cart</button>
+</div>
+</div>
+`;
+});
+}
+
+function addToCart(index){
+cart.push(products[index]);
+document.getElementById("cartCount").innerText = cart.length;
+}
+
+renderProducts();
+
+</script>
+
+</body>
+</html>
